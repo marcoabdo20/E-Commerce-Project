@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxTime - Premium Watches & Jewelry Store</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="styles/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo" onclick="scrollToTop()">LuxTime</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#watches" onclick="showWatches()">Watches</a></li>
+                    <li><a href="#jewelry" onclick="showJewelry()">Jewelry</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-icons">
+                <i class="fas fa-search" onclick="toggleSearch()" tabindex="0" title="Search"></i>
+                <i class="fas fa-heart" onclick="toggleWishlist()" tabindex="0" title="Wishlist"><span id="wishlist-count" class="count-badge"></span></i>
+                <i class="fas fa-shopping-bag" onclick="toggleCart()" tabindex="0" title="Shopping Cart"><span id="cart-count" class="count-badge"></span></i>
+                <i class="fas fa-user" onclick="toggleUserProfile()" tabindex="0" title="User Profile"></i>
+            </div>
+            <div class="mobile-menu-toggle" onclick="toggleMobileNav()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav" id="mobileNav">
+        <ul class="mobile-nav-links">
+            <li><a href="#home" onclick="closeMobileNav()">Home</a></li>
+            <li><a href="#watches" onclick="showWatches(); closeMobileNav();">Watches</a></li>
+            <li><a href="#jewelry" onclick="showJewelry(); closeMobileNav();">Jewelry</a></li>
+            <li><a href="#about" onclick="closeMobileNav()">About</a></li>
+            <li><a href="#contact" onclick="closeMobileNav()">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Search Modal -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Search for watches, jewelry..." id="searchInput">
+            <button class="search-close" onclick="toggleSearch()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content fade-in">
+            <h1>World of Luxury & Elegance</h1>
+            <p>Discover our exclusive collection of premium watches and rare jewelry crafted for the most discerning tastes</p>
+            <button class="cta-button" onclick="scrollToSection('categories')">Explore Collection</button>
+        </div>
+        <div class="hero-image fade-in">
+            <img src="images/Hero-img.png" alt="Luxury Watch" onerror="this.style.display='none'">
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <h2 class="section-title fade-in">Our Exclusive Collections</h2>
+        <div class="category-grid">
+            <div class="category-card slide-left">
+                <div class="category-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>Luxury Watches</h3>
+                <p>Premium collection of the finest Swiss and German timepieces from world-renowned brands</p>
+                <button class="shop-button" onclick="showWatches()">Shop Now</button>
+            </div>
+            <div class="category-card slide-right">
+                <div class="category-icon">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <h3>Fine Jewelry</h3>
+                <p>Exquisite selection of rings, necklaces, and bracelets crafted from gold and diamonds</p>
+                <button class="shop-button" onclick="showJewelry()">Shop Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured" id="featured">
+        <div class="categories">
+            <h2 class="section-title fade-in">Featured Products</h2>
+            <div class="product-grid" id="productGrid">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-bag"></i> Shopping Cart</h3>
+            <i class="fas fa-times modal-close" onclick="toggleCart()" tabindex="0"></i>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p style="text-align: center; color: var(--color-text); opacity: 0.5; margin-top: 50px;">Cart is empty</p>
+        </div>
+        <div class="cart-total">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 15px; font-weight: 600;">
+                <span>Total:</span>
+                <span id="cartTotal">$0</span>
+            </div>
+            <button class="cta-button" style="width: 100%;" onclick="checkout()">
+                <i class="fas fa-credit-card"></i> Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Wishlist Modal -->
+    <div class="wishlist-modal" id="wishlistModal">
+        <div class="wishlist-content">
+            <div class="wishlist-header">
+                <h2><i class="fas fa-heart"></i> My Wishlist</h2>
+                <button class="modal-close" onclick="toggleWishlist()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="wishlistItems">
+                <p style="text-align: center; color: #888; margin-top: 50px;">Your wishlist is empty</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Profile Modal -->
+    <div class="user-modal" id="userModal">
+        <div class="user-content">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <h3>Welcome, Guest!</h3>
+                    <p>Sign in to access your account and enjoy exclusive benefits</p>
+                </div>
+                <div class="user-actions">
+                    <button class="user-btn" onclick="showNotification('Login feature coming soon!', 'info')">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    <button class="user-btn" onclick="showNotification('Registration feature coming soon!', 'info')">
+                        <i class="fas fa-user-plus"></i> Sign Up
+                    </button>
+                    <button class="user-btn" onclick="toggleUserProfile()">
+                        <i class="fas fa-times"></i> Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms & Conditions</a>
+                <a href="#shipping">Shipping & Returns</a>
+                <a href="#support">Customer Service</a>
+            </div>
+            <div class="social-icons">
+                <i class="fab fa-facebook" onclick="openSocialLink('facebook')" title="Facebook"></i>
+                <i class="fab fa-instagram" onclick="openSocialLink('instagram')" title="Instagram"></i>
+                <i class="fab fa-twitter" onclick="openSocialLink('twitter')" title="Twitter"></i>
+                <i class="fab fa-whatsapp" onclick="openSocialLink('whatsapp')" title="WhatsApp"></i>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 LuxTime - Premium Watches & Jewelry Store. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" id="scrollTop" onclick="scrollToTop()" title="Scroll to Top">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <div class="notification-content">
+            <i class="notification-icon fas fa-check-circle"></i>
+            <span id="notificationText">Item added to cart!</span>
+        </div>
+    </div>
+
+    <script src="script/script.js"></script>
+</body>
+</html>
